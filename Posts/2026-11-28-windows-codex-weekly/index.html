@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：更新後先驗證 Windows 執行邊界 | Aaron Hunter</title>
+  <meta name="description" content="2026-11-28 Windows Codex 每週觀察：整理本週可查的官方更新與繁中社群訊號，並從 MIS 角度檢視沙箱、權限與版本驗證。">
+  <meta property="og:title" content="Windows Codex 每週觀察：更新後先驗證 Windows 執行邊界">
+  <meta property="og:description" content="本週繁中資料有限；以官方更新與 Windows 沙箱文件為準，整理 MIS 導入檢查重點。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-11-28-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-11-28-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; }
+    header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; }
+    .back { color:#cbeaff; font-weight:700; text-decoration:none; }
+    .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; }
+    .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; }
+    article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; }
+    h2:first-child { margin-top:0; }
+    p, li { color:#33425a; }
+    a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; }
+    .sources { padding-left:1.25em; }
+    footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="back" href="../../">← 回到首頁</a>
+      <div class="tag">Windows · Weekly Digest · 2026-11-28</div>
+      <h1>Windows Codex 每週觀察：更新後先驗證 Windows 執行邊界</h1>
+      <p class="lead">本週把焦點放回 Windows 原生工作流：產品功能持續往沙箱、工作區與整合式工作流程推進，但企業端仍應先把權限與版本驗證做好。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <article>
+      <h2>本週觀察重點</h2>
+      <p>這次以 Anysearch 的 week 範圍，搜尋「Windows Codex」、「Windows Codex 繁體中文」與繁中討論相關結果。可查到的資訊顯示，Windows 端的實務重點仍圍繞原生桌面工作流、沙箱權限與功能更新；官方變更紀錄也出現 Windows branch review 顯示修正等項目。</p>
+      <p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p>
+
+      <h2>搜尋結果整理</h2>
+      <p>本週搜尋命中以官方文件、官方變更紀錄與零星繁中社群貼文為主。官方資料可作為功能與安全模型的依據；社群貼文則只能用來辨識使用者關注點，例如 Windows 原生模式、遠端或行動接續工作流、以及繁中環境的編碼與體驗問題。未能從週內繁中來源交叉確認的內容，本文不視為正式發布訊息。</p>
+
+      <h2>Windows Codex 相關消息摘要</h2>
+      <p>官方 Windows Sandbox 文件指出，Windows 可透過原生桌面應用程式、CLI 或 IDE extension 使用 Codex；桌面應用程式可使用 Windows sandbox，在不依賴 WSL 或 VM 的情況下限制檔案系統與網路權限。文件也列出 MXC、elevated 與 unelevated 三種沙箱實作，其中 MXC 是相容裝置上的建議選項。</p>
+      <p>本週搜尋亦找到官方 changelog 的 Windows 修正訊號：branch review 的變更檔案與行數顯示已調整。這類改善雖不一定改變部署架構，卻直接影響開發與維運人員審查 AI 產出時的可讀性與判斷成本。</p>
+
+      <h2>對 MIS / Windows 使用者的影響</h2>
+      <ul>
+        <li><strong>先做版本與功能盤點：</strong>桌面端更新後，先確認實際版本、可用模式與 changelog，再決定是否納入標準工作流程。</li>
+        <li><strong>把沙箱視為治理基線：</strong>不要因為可以原生執行就預設可存取所有專案、網路與憑證；應以最小可用的讀寫路徑與網路規則起步。</li>
+        <li><strong>維持人工審查：</strong>branch review 的呈現改善有幫助，但 AI 建議與 Git diff 仍應由負責人確認，尤其是 PowerShell、自動化與基礎架構設定。</li>
+      </ul>
+
+      <h2>值得注意的地方</h2>
+      <p>企業環境若由 GPO、Proxy、端點防護或非互動式執行帳號控管，沙箱啟用與網路權限不應直接比照個人電腦。建議先在受控測試裝置驗證：工作區是否正確限制、核准提示是否符合內控、Proxy 與憑證檢查是否正常，以及更新後是否影響既有的 PowerShell 或 Git 工具鏈。</p>
+
+      <h2>我的實務看法</h2>
+      <p>Windows 原生化讓 Codex 更容易進到既有的 MIS 桌面作業流程，但便利不能取代邊界設計。實作時我會先選小型、可還原的 repo，使用最低權限沙箱與明確網路規則，並保留命令、diff 與測試結果。等到版本、端點政策及使用模式穩定後，才考慮擴大到共用工具或自動化流程。</p>
+
+      <h2>結論</h2>
+      <p>本週沒有足夠的繁中第一手訊息可支持「重大新功能」的結論；可確認的方向是 Windows 端仍持續改善原生流程與審查體驗。對 MIS 而言，最有價值的下一步不是搶先全面導入，而是以官方文件為準，把版本、沙箱、權限與審查流程逐項驗證。</p>
+
+      <h2>來源</h2>
+      <ul class="sources">
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex changelog（官方）</a></li>
+        <li><a href="https://learn.chatgpt.com/docs/windows/windows-sandbox">Windows sandbox（官方文件）</a></li>
+        <li><a href="https://help.openai.com/zh-hant/articles/11369540-using-codex-with-your-chatgpt-plan">在你的 ChatGPT 方案中使用 Codex（繁體中文官方說明）</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>© 2026 Aaron Hunter · Windows Codex Weekly</footer>
+</body>
+</html>
