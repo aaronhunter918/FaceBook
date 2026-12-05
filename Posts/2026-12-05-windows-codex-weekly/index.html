@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：從安裝入口回到工作區與核准邊界 | Aaron Hunter</title>
+  <meta name="description" content="2026-12-05 Windows Codex 每週觀察：整理本週可驗證的繁中安裝實作資訊，並從 MIS 角度檢視工作資料夾、核准與企業導入邊界。">
+  <meta property="og:title" content="Windows Codex 每週觀察：從安裝入口回到工作區與核准邊界">
+  <meta property="og:description" content="本週繁中資料有限；以可驗證的安裝實作內容，整理 Windows 工作區與權限治理重點。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-05-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-05-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; } header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; } .back { color:#cbeaff; font-weight:700; text-decoration:none; } .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; } .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; } article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; } h2:first-child { margin-top:0; } p, li { color:#33425a; } a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; } .sources { padding-left:1.25em; } footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="back" href="../../">← 回到首頁</a><div class="tag">Windows · Weekly Digest · 2026-12-05</div><h1>Windows Codex 每週觀察：從安裝入口回到工作區與核准邊界</h1><p class="lead">本週可驗證的繁中內容不多，但一篇 Windows 安裝實作文章再次提醒：桌面 App、工作資料夾與核准設定，才是企業導入最先該釐清的三個起點。</p></div></header>
+  <main class="wrap"><article>
+    <h2>本週觀察重點</h2>
+    <p>本次以 Anysearch 的 week 範圍搜尋「Windows Codex 繁體中文」、「Windows Codex 台灣／香港／zh-Hant」與「Windows Codex 討論 技術分享 繁體中文」。可明確對應本週的繁中內容，以 Windows 下載、ChatGPT 帳號登入、指定工作資料夾，以及送出任務前選擇核准模式為主；這些看似基礎的步驟，正好對應 MIS 最常見的導入治理問題。</p>
+    <p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p>
+
+    <h2>搜尋結果整理</h2>
+    <p>Anysearch 命中一篇 11 月 22 日發布的繁中 Windows 安裝教學，內容將流程拆成官方下載、帳號登入、選擇 Codex、附加練習資料夾與核准設定，並以建立單檔網頁、用瀏覽器驗收結果作為入門練習。另有官方繁中 Codex 介紹及 Windows Sandbox 技術文章，可作為產品定位與安全模型的背景參考。搜尋結果中的較早期社群貼文或非繁中內容，未作為本週新功能的依據。</p>
+
+    <h2>Windows Codex 相關消息摘要</h2>
+    <p>本週沒有找到可交叉確認的繁中新重大版本發布。可驗證的實作訊號則是：Windows 使用者可由官方桌面下載入口安裝並登入，在 Codex 中將任務限定於指定資料夾；教學也建議送出任務前採用「要求核准」的權限模式。這不是新功能公告，但對初次導入的人員而言，足以把「能啟動」與「可受控地使用」分開處理。</p>
+    <p>OpenAI 的繁中 Windows Sandbox 技術文章補充了底層脈絡：Windows 端的隔離設計要同時處理受限寫入、網路抑制與可用性；因此企業端不應把「原生 Windows 執行」理解為可以省略權限與網路邊界。</p>
+
+    <h2>對 MIS / Windows 使用者的影響</h2>
+    <ul><li><strong>工作區先行：</strong>建立專用、可還原的小型資料夾或測試 repo，避免一開始就掛入共用檔案區、設定檔或正式維運腳本。</li><li><strong>核准模式要可稽核：</strong>先使用要求核准的設定，特別留意外連、套件安裝、Git 操作與寫入工作區外路徑的請求。</li><li><strong>用驗收取代口頭完成：</strong>要求產出實際檔案位置、已執行與未執行的檢查；再由人員開啟成果、看 Git diff 或執行既有測試。</li></ul>
+
+    <h2>值得注意的地方</h2>
+    <p>公司裝置常受到 GPO、Proxy、端點防護與權限控管影響，實際行為可能不同於個人電腦教學。不要把教學中的步驟當成組織級部署標準；應先確認帳號與方案可用性、安裝來源、代理設定、沙箱核准流程與資料分類規範。若任務會觸及 PowerShell、IIS、SCCM 或機密設定，更應保留人工覆核。</p>
+
+    <h2>我的實務看法</h2>
+    <p>我會把 Windows Codex 的第一個 PoC 設計成「受限資料夾 + 明確驗收 + 可回復 Git 變更」：先讓它處理一個不含機敏資訊的小任務，確認檔案範圍、核准提示、網路需求與輸出品質。等流程穩定後，才逐步納入既有的 PowerShell 或網站維護工作。這比直接把大型工作區交給代理更符合 MIS 的變更管理節奏。</p>
+
+    <h2>結論</h2>
+    <p>本週繁中 Windows Codex 新訊不足，不能據此宣稱有重大功能變更；不過可驗證的安裝實作內容，剛好重申了導入的基本功：選對官方入口、限制工作資料夾、保留核准與驗收。對 Windows 管理者而言，先把這三件事做穩，才有條件把 Codex 放進日常工作流。</p>
+
+    <h2>來源</h2>
+    <ul class="sources"><li><a href="https://frankchiu.io/ai-codex-install/">Codex 安裝教學：Windows、Mac 下載與設定（本週 Anysearch 命中繁中實作文章）</a></li><li><a href="https://openai.com/zh-Hant-HK/index/building-codex-windows-sandbox/">在 Windows 上建構安全而有效的沙盒以支援 Codex（官方）</a></li><li><a href="https://openai.com/zh-Hant/codex/">Codex | 來自 OpenAI 的程式碼編寫 AI 助手（官方）</a></li></ul>
+  </article></main><footer>© 2026 Aaron Hunter · Windows Codex Weekly</footer>
+</body></html>
