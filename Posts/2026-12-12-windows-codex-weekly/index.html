@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：資料有限，先把 Windows 治理基線做實 | Aaron Hunter</title>
+  <meta name="description" content="2026-12-12 Windows Codex 每週觀察：以 Anysearch 搜尋近一週繁中內容，資料有限時回到 Windows 端的工作區、編碼、權限與驗收基線。">
+  <meta property="og:title" content="Windows Codex 每週觀察：資料有限，先把 Windows 治理基線做實">
+  <meta property="og:description" content="本週繁中可驗證資料有限；從 Windows 工作區、編碼、核准與驗收整理 MIS 實務重點。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-12-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-12-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; } header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; } .back { color:#cbeaff; font-weight:700; text-decoration:none; } .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; } .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; } article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; } h2:first-child { margin-top:0; } p, li { color:#33425a; } a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; } .sources { padding-left:1.25em; } footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="back" href="../../">← 回到首頁</a><div class="tag">Windows · Weekly Digest · 2026-12-12</div><h1>Windows Codex 每週觀察：資料有限，先把 Windows 治理基線做實</h1><p class="lead">本週的繁中搜尋沒有出現可確認的新功能公告；這反而是一次把工作區、編碼、核准與驗收流程整理清楚的好時機。</p></div></header>
+  <main class="wrap"><article>
+    <h2>本週觀察重點</h2>
+    <p>本次以 Anysearch 的 week 範圍查詢「Windows Codex 繁體中文」、「Windows Codex 台灣／香港／zh-Hant」及「Windows Codex 技術分享 討論 繁體中文」，涵蓋文章、貼文、討論與技術分享。結果雖有 Windows 使用經驗、語系補丁與工具選擇的頁面，但發布時間、語言或來源性質多不符合「本週繁中可驗證消息」的條件。</p>
+    <p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p>
+
+    <h2>搜尋結果整理</h2>
+    <p>搜尋命中內容主要可分成三類：非官方 Windows 桌面版語系處理、較早期的社群終端機討論，以及泛用的 Codex 功能整理。其中，非官方補丁與舊討論可反映使用者關心安裝、中文顯示、PowerShell 與 WSL 的摩擦點，卻不能視為官方支援宣告，也不能回推為本週的新變更。這一輪沒有找到足以交叉確認的繁中第一手發布內容。</p>
+
+    <h2>Windows Codex 相關消息摘要</h2>
+    <p>就本週搜尋範圍而言，沒有可確認的繁中 Windows Codex 重大版本或功能發布可供摘要。較早的社群意見仍反覆提到兩個實務問題：Windows 原生終端的編碼與工具相容性，以及把專案放在 Windows 檔案系統或 WSL 檔案系統時的操作取捨。這些是使用經驗，不是產品規格；組織導入時應以實際受管裝置的測試結果為準。</p>
+
+    <h2>對 MIS / Windows 使用者的影響</h2>
+    <ul>
+      <li><strong>先固定執行基線：</strong>明確指定 Windows PowerShell 5.1 或 PowerShell 7、終端編碼與工作資料夾，避免同一任務在不同使用者電腦上出現不同輸出。</li>
+      <li><strong>工作區不可混用：</strong>先以不含機敏資料的小型測試 repo 驗證；不要直接將共用磁碟、設定檔或正式維運腳本交給代理處理。</li>
+      <li><strong>核准與驗收要分開：</strong>核准控制「可以做什麼」，驗收確認「實際做了什麼」。每次都應保留檔案變更、命令結果與人工覆核紀錄。</li>
+    </ul>
+
+    <h2>值得注意的地方</h2>
+    <p>非官方語系補丁、網路教學或社群建議不等於官方支援，也可能改寫本機資源或改變啟動方式。企業環境若受到 GPO、Proxy、端點防護、SCCM 執行帳號或離線套件限制，應在隔離測試裝置先確認相容性與復原方式。含繁中內容的 PowerShell 自動化，也要在預定執行環境驗證 UTF-8 與 Log 讀取結果。</p>
+
+    <h2>我的實務看法</h2>
+    <p>沒有新消息的一週，不需要硬湊「更新」。我會把時間投資在一份可重複使用的 Windows Codex PoC 基線：受限工作資料夾、明確的核准模式、UTF-8 編碼規範、非互動式 Log 路徑，以及 Git diff 驗收。如此一來，未來不論改用桌面版、CLI 或 WSL，都有同一套可稽核的起點。</p>
+
+    <h2>結論</h2>
+    <p>本週沒有足夠的繁中一手資料可宣稱 Windows Codex 有重大新變化。可行的結論是回到基本功：以受控工作區開始、固定 Windows 執行與編碼基線、保留核准並以實際產物驗收。這比把未確認的社群訊號當成消息更符合 MIS 的風險管理原則。</p>
+
+    <h2>搜尋參考</h2>
+    <ul class="sources">
+      <li><a href="https://github.com/xqnode/codex-zh-cn">Codex Desktop 简体中文语言包（Anysearch 命中，非官方且非繁中本週發布，僅作風險辨識）</a></li>
+      <li><a href="https://www.v2ex.com/t/1201056">各位在 Windows 下使用 codex 是用的什么终端工具（Anysearch 命中，較早期社群討論，未作本週消息依據）</a></li>
+      <li><a href="https://developers.openai.com/codex/">OpenAI Codex 官方文件（產品背景參考）</a></li>
+    </ul>
+  </article></main><footer>© 2026 Aaron Hunter · Windows Codex Weekly</footer>
+</body></html>
