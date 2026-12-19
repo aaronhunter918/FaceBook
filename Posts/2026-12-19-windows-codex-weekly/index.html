@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：桌面教學與企業測試重點 | Aaron Hunter</title>
+  <meta name="description" content="2026-12-19 Windows Codex 每週觀察：以 Anysearch 搜尋近一週繁中內容，資料有限時回到 Windows 端的工作區、編碼、權限與驗收基線。">
+  <meta property="og:title" content="Windows Codex 每週觀察：桌面教學與企業測試重點">
+  <meta property="og:description" content="本週繁中可驗證資料有限；從 Windows 工作區、編碼、核准與驗收整理 MIS 實務重點。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-19-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-19-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; } header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; } .back { color:#cbeaff; font-weight:700; text-decoration:none; } .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; } .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; } article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; } h2:first-child { margin-top:0; } p, li { color:#33425a; } a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; } .sources { padding-left:1.25em; } footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="back" href="../../">← 回到首頁</a><div class="tag">Windows · Weekly Digest · 2026-12-19</div><h1>Windows Codex 每週觀察：桌面教學與企業測試重點</h1><p class="lead">本週以繁中搜尋結果檢視桌面版教學，並整理 Windows 企業環境的測試重點。</p></div></header>
+  <main class="wrap"><article>
+    <h2>本週觀察重點</h2><p>以 Anysearch 的 week 範圍搜尋 Windows Codex 繁體中文文章、貼文與技術討論。搜尋結果中，一篇桌面版教學顯示「1 day ago」，但原文可核對的明確發布日期不足，無法確認是在本週首次發布或更新。</p><p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p><h2>搜尋結果整理</h2><p>搜尋命中桌面版安裝與沙盒教學，以及其他較早的操作文章和社群貼文。搜尋引擎的時間標示可能與原文日期不一致，因此不把未確認日期的結果視為本週發布消息。</p><h2>Windows Codex 相關消息摘要</h2><p><a href="https://seo.whoops.com.tw/codex-desktop-app-guide/">桌面版教學</a>討論 Windows 安裝、工作區與沙盒操作，屬第三方整理；其中產品方案和沙盒細節仍需參照官方文件及實機確認。本次沒有足夠可核實的繁中資料，確認本週有新的 Windows 功能發布。</p><h2>對 MIS / Windows 使用者的影響</h2><p>評估導入時，先使用不含機敏資訊的測試工作區，檢查執行帳號權限、網路與端點防護政策。確認版本、編碼及 PowerShell 環境，並在合併前審查檔案變更和測試結果。</p><h2>值得注意的地方</h2><p>第三方文章的日期、方案與功能敘述可能變動，不能直接當成官方規格。GPO、Proxy 和受限網路可能影響安裝與執行；離線環境是否可用，也應依組織環境和供應商文件驗證。</p><h2>我的實務看法</h2><p>我會先在受管測試裝置建立小型 PoC，記錄程式版本、允許存取的目錄、核准方式與 Log，並由管理人員檢查差異。正式腳本與內部設定應先完成資料分級再決定是否提供給工具。</p><h2>結論</h2><p>本週可確認的繁中時效性資料有限；桌面版教學可供規劃測試方向，實際能力與企業適用性仍以官方文件及受控測試為準。</p><h2>搜尋參考</h2><ul class="sources"><li><a href="https://seo.whoops.com.tw/codex-desktop-app-guide/">Codex 桌面版教學：Mac、Windows 下載、專案與沙盒設定</a>（Anysearch 命中，日期未確認）</li></ul></article></main><footer>© 2026 Aaron Hunter · Windows Codex Weekly</footer>
+</body></html>
