@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：搜尋時效與企業驗收 | Aaron Hunter</title>
+  <meta name="description" content="2026-12-26 Windows Codex 每週觀察：整理本週繁中搜尋結果與 Windows 企業環境的驗收重點。">
+  <meta property="og:title" content="Windows Codex 每週觀察：搜尋時效與企業驗收">
+  <meta property="og:description" content="本週繁中資料有限，整理來源時效與企業環境測試方向。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-26-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2026-12-26-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; } header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; } .back { color:#cbeaff; font-weight:700; text-decoration:none; } .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; } .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; } article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; } h2:first-child { margin-top:0; } p, li { color:#33425a; } a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; } .sources { padding-left:1.25em; } footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="back" href="../../">← 回到首頁</a><div class="tag">Windows · Weekly Digest · 2026-12-26</div><h1>Windows Codex 每週觀察：搜尋時效與企業驗收</h1><p class="lead">檢視繁中搜尋結果的來源時效，整理 Windows 企業環境的測試與驗收方向。</p></div></header>
+  <main class="wrap"><article>
+    <h2>本週觀察重點</h2><p>本次於 2026 年 12 月 26 日以 Anysearch 的 week 條件搜尋繁體中文 Windows Codex 文章、社群貼文、討論與技術分享。結果包含較早的教學，以及未能核實發布日期的社群內容；搜尋時間篩選不等於原文確實在本週發布。</p><p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p>
+    <h2>搜尋結果整理</h2><p><a href="https://aitoolradar.tw/articles/github-tools/codex-app-desktop-coding-agent-guide">Codex 桌面版教學</a>的搜尋結果標示 2026 年 11 月 14 日，討論權限模式與 Windows 沙盒，屬較早的第三方背景資料。<a href="https://www.facebook.com/groups/1713764039757273/posts/1819431132523896/">社群中的 Windows 小工具分享</a>出現在搜尋結果，但無法確認原始貼文日期，不列為本週新消息。</p>
+    <h2>Windows Codex 相關消息摘要</h2><p>此次搜尋未找到足以核實的本週繁體中文 Windows Codex 新功能公告。<a href="https://openai.com/zh-Hant/codex/">OpenAI 繁體中文 Codex 介紹</a>可作為產品背景；其頁面本身不代表本週有新版本或新功能。</p>
+    <h2>對 MIS / Windows 使用者的影響</h2><p>評估導入時，建議先在受管理的測試裝置使用非機敏資料，記錄版本、執行帳號與可存取的目錄。分別檢查企業 Proxy、GPO、端點防護及 PowerShell 執行環境對實際操作的影響，再由管理人員審查變更。</p>
+    <h2>值得注意的地方</h2><p>第三方教學可能隨版本過時；權限、沙盒和網路行為應以目前官方文件與實機測試核對。搜尋結果亦出現名稱相近的第三方軟體，安裝前應確認發行者及來源，避免把它視為官方產品。</p>
+    <h2>我的實務看法</h2><p>我會先選擇小型、可還原的測試工作區，安排人工審查程式差異與測試結果，記錄編碼、錯誤訊息和執行紀錄。受限或離線環境的可行性應個別測試，不預設能直接沿用連網環境的做法。</p>
+    <h2>結論</h2><p>本週未能確認足夠的繁中新消息；現有教學可作為測試線索，但正式導入仍應確認官方資訊、組織政策與實際環境。</p>
+    <h2>搜尋參考</h2><ul class="sources"><li><a href="https://aitoolradar.tw/articles/github-tools/codex-app-desktop-coding-agent-guide">Codex 桌面版教學</a>（搜尋結果標示 2026-11-14，背景資料）</li><li><a href="https://www.facebook.com/groups/1713764039757273/posts/1819431132523896/">Windows 小工具社群分享</a>（搜尋命中，日期未核實）</li><li><a href="https://openai.com/zh-Hant/codex/">OpenAI Codex 繁體中文介紹</a>（官方背景資料）</li></ul></article></main><footer>© 2026 Aaron Hunter · Windows Codex Weekly</footer>
+</body></html>
