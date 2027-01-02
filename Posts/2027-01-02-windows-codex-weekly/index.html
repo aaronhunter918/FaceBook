@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Codex 每週觀察：來源辨識與 Windows 測試 | Aaron Hunter</title>
+  <meta name="description" content="2027-01-02 Windows Codex 每週觀察：整理搜尋時效、非官方工具及企業環境的驗收重點。">
+  <meta property="og:title" content="Windows Codex 每週觀察：來源辨識與 Windows 測試">
+  <meta property="og:description" content="本週繁中資料有限，整理來源辨識及 Windows 測試方向。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aaronhunter918.github.io/FaceBook/Posts/2027-01-02-windows-codex-weekly/">
+  <meta property="og:image" content="https://aaronhunter918.github.io/FaceBook/Posts/2027-01-02-windows-codex-weekly/preview.png">
+  <style>
+    :root { --bg:#f4f7fb; --ink:#172033; --muted:#5d6b82; --blue:#1769d2; --line:#d8e1ee; --panel:#fff; }
+    * { box-sizing:border-box; } body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.8 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+    .wrap { width:min(900px,calc(100% - 32px)); margin:auto; } header { color:#fff; background:linear-gradient(130deg,rgba(6,19,40,.94),rgba(9,63,114,.76)),url("./preview.png") center/cover; }
+    header .wrap { padding:68px 0 58px; } .back { color:#cbeaff; font-weight:700; text-decoration:none; } .tag { display:inline-block; margin:42px 0 12px; padding:4px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.86rem; font-weight:800; }
+    h1 { max-width:780px; margin:0; font-size:clamp(2.05rem,6vw,4rem); line-height:1.15; } .lead { max-width:720px; margin:18px 0 0; color:#deedff; font-size:1.12rem; }
+    main { padding:36px 0 64px; } article { padding:clamp(22px,5vw,48px); border:1px solid var(--line); border-radius:10px; background:var(--panel); box-shadow:0 16px 45px rgba(27,53,90,.08); }
+    h2 { margin:36px 0 12px; padding-top:8px; font-size:1.45rem; line-height:1.35; } h2:first-child { margin-top:0; } p, li { color:#33425a; } a { color:var(--blue); }
+    .notice { padding:16px 18px; border-left:4px solid #e9a92d; background:#fff8e7; color:#634b16; font-weight:700; } .sources { padding-left:1.25em; } footer { padding:26px 0 42px; color:var(--muted); text-align:center; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="back" href="../../">← 回到首頁</a><div class="tag">Windows · Weekly Digest · 2027-01-02</div><h1>Windows Codex 每週觀察：來源辨識與 Windows 測試</h1><p class="lead">檢視繁中搜尋結果的來源時效，整理非官方工具與企業環境的測試方向。</p></div></header>
+  <main class="wrap"><article>
+    <h2>本週觀察重點</h2><p>本次於 2027 年 1 月 2 日，以 Anysearch 的 week 條件搜尋繁體中文 Windows Codex 文章、貼文、討論與技術分享，範圍為最近七天。搜尋結果的時間篩選不等於原文確實在本週發布，仍須逐一核對。</p><p class="notice">過去一週內可整理的繁體中文 Windows Codex 資料有限。</p>
+    <h2>搜尋結果整理</h2><p><a href="https://frankchiu.io/ai-codex-install">Codex 安裝教學</a>的頁面標示 2026 年 9 月 22 日更新，可作為 Windows 安裝與工作資料夾設定的較早背景，不能視為本週消息。<a href="https://github.com/d1nooo/codex-usage-monitor/blob/HEAD/README.zh-TW.md">Codex 用量監視器繁體中文說明</a>描述一款非官方 Windows 通知區域工具；搜尋結果標示 2026 年 12 月 11 日，無法據此認定其內容是本週新發布。</p>
+    <h2>Windows Codex 相關消息摘要</h2><p>本次搜尋未能核實足夠的本週繁體中文 Windows Codex 新功能公告。<a href="https://developers.openai.com/codex/app/windows">OpenAI Windows 版文件</a>可作為原生執行、沙盒及 WSL 設定的官方背景參考；文件存在或被搜尋命中，不代表本週發布了新功能。</p>
+    <h2>對 MIS / Windows 使用者的影響</h2><p>導入評估可先在受管理測試設備建立非機敏工作區，記錄版本、執行帳號與目錄權限，檢查 GPO、Proxy、端點防護和 PowerShell 對作業的影響。將變更差異與測試結果納入人工審查，並準備還原方式。</p>
+    <h2>值得注意的地方</h2><p>前述用量監視器自稱與 OpenAI 無隸屬關係，且其說明涉及本機帳戶資料的讀取；不應把它當作官方元件。企業導入第三方工具前應審查來源、程式簽章、資料存取與組織政策。搜尋結果中較早的教學也可能隨版本改變，應重新核對官方文件。</p>
+    <h2>我的實務看法</h2><p>我會先以小型、可還原的測試專案驗證工作流程，再記錄錯誤、編碼與權限差異。受限制或離線環境是否可行，應依實際網路及組織政策個別測試，不直接套用連網環境的結果。</p>
+    <h2>結論</h2><p>本週未確認足夠的繁中 Windows Codex 新消息；既有教學與社群專案可提供測試線索，但不應替代官方資訊與企業驗收。</p>
+    <h2>搜尋參考</h2><ul class="sources"><li><a href="https://frankchiu.io/ai-codex-install">Codex 安裝教學</a>（頁面標示 2026-09-22 更新，較早的第三方背景）</li><li><a href="https://github.com/d1nooo/codex-usage-monitor/blob/HEAD/README.zh-TW.md">Codex 用量監視器</a>（非官方；搜尋結果標示 2026-12-11）</li><li><a href="https://developers.openai.com/codex/app/windows">OpenAI Windows 版文件</a>（官方背景）</li></ul></article></main><footer>© 2027 Aaron Hunter · Windows Codex Weekly</footer>
+</body></html>
